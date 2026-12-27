@@ -65,7 +65,7 @@ class TikTokCreatorInfo
         $this->accessToken = $account->access_token;
 
         $response = $this->getHttpClient()
-            ->post("{$this->baseUrl}/post/publish/creator_info/query/", []);
+            ->post("{$this->baseUrl}/post/publish/creator_info/query/", (object) []);
 
         if ($response->failed()) {
             Log::warning('TikTok creator_info query failed', [

@@ -63,13 +63,14 @@ class PlanSeeder extends Seeder
             [
                 'slug' => Slug::Unlimited,
                 'name' => 'Unlimited',
-                'stripe_monthly_price_id' => null,
-                'stripe_yearly_price_id' => null,
+                'stripe_monthly_price_id' => 'price_unlimited_monthly',
+                'stripe_yearly_price_id' => 'price_unlimited_yearly',
                 'social_account_limit' => 999999,
                 'member_limit' => 999999,
                 'workspace_limit' => 999999,
                 'monthly_credits_limit' => 999999,
                 'sort' => 5,
+                'is_archived' => true,
             ],
         ];
 

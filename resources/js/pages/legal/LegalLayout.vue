@@ -2,7 +2,7 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { IconArrowLeft } from '@tabler/icons-vue';
 
-defineProps<{
+const props = defineProps<{
     pageTitle: string;
     title: string;
     intro: string;
@@ -10,6 +10,8 @@ defineProps<{
     contactEmail: string;
     sections: { heading: string; body: string }[];
 }>();
+
+const withContact = (text: string): string => text.replaceAll(':contact_email', props.contactEmail);
 </script>
 
 <template>
@@ -57,7 +59,7 @@ defineProps<{
                 </header>
 
                 <p class="text-base leading-relaxed text-foreground/90">
-                    {{ intro }}
+                    {{ withContact(intro) }}
                 </p>
 
                 <section
@@ -72,7 +74,7 @@ defineProps<{
                         {{ section.heading }}
                     </h2>
                     <p class="text-base leading-relaxed text-foreground/85">
-                        {{ section.body }}
+                        {{ withContact(section.body) }}
                     </p>
                 </section>
 

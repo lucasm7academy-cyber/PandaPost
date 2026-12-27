@@ -12,8 +12,8 @@ class LegalController extends Controller
     public function terms(): Response
     {
         return Inertia::render('legal/Terms', [
-            'lastUpdated' => '2026-05-29',
-            'contactEmail' => config('mail.from.address'),
+            'lastUpdated' => '2026-09-04',
+            'contactEmail' => config('trypost.contact_email'),
             'sections' => __('legal.terms.sections'),
         ]);
     }
@@ -21,8 +21,8 @@ class LegalController extends Controller
     public function privacy(): Response
     {
         return Inertia::render('legal/Privacy', [
-            'lastUpdated' => '2026-05-29',
-            'contactEmail' => config('mail.from.address'),
+            'lastUpdated' => '2026-09-04',
+            'contactEmail' => config('trypost.contact_email'),
             'sections' => __('legal.privacy.sections'),
         ]);
     }

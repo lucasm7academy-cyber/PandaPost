@@ -43,6 +43,7 @@ return [
             'plus' => ['monthly' => '$11.90', 'yearly_per_month' => '$9.90', 'yearly' => '$119'],
             'pro' => ['monthly' => '$19.90', 'yearly_per_month' => '$16.50', 'yearly' => '$199'],
             'max' => ['monthly' => '$39.90', 'yearly_per_month' => '$33.25', 'yearly' => '$399'],
+            'unlimited' => ['monthly' => '$0.00', 'yearly_per_month' => '$0.00', 'yearly' => '$0.00'],
         ],
         'features' => [
             'social_accounts' => ':count cuentas sociales',

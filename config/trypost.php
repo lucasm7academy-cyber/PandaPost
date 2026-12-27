@@ -18,6 +18,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Support / Contact Email
+    |--------------------------------------------------------------------------
+    |
+    | Public contact address shown on the legal (Privacy Policy and Terms of
+    | Service) pages. Self-hosters can override it via CONTACT_EMAIL.
+    |
+    */
+
+    'contact_email' => env('CONTACT_EMAIL', 'contato@pandapost.com.br'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Media Size Limits
     |--------------------------------------------------------------------------
     |

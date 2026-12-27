@@ -201,6 +201,94 @@ const whyPoints = [
         star: false,
     },
 ];
+
+// Pricing plans — mirrors the plans and prices shown inside the app
+const plans = [
+    {
+        name: 'Starter',
+        desc: 'Pra criador solo que está começando a organizar o conteúdo.',
+        monthly: 'R$ 39,90',
+        yearlyMonthly: 'R$ 33,25',
+        yearlyTotal: 'R$ 399/ano',
+        accounts: '5 contas sociais',
+        workspaces: '1 workspace',
+        members: '1 membro',
+        credits: '1.000 créditos de IA/mês',
+        popular: false,
+    },
+    {
+        name: 'Plus',
+        desc: 'Pra quem gerencia mais redes e já trabalha com clientes.',
+        monthly: 'R$ 59,90',
+        yearlyMonthly: 'R$ 49,91',
+        yearlyTotal: 'R$ 599/ano',
+        accounts: '10 contas sociais',
+        workspaces: '5 workspaces',
+        members: '5 membros',
+        credits: '2.000 créditos de IA/mês',
+        popular: true,
+    },
+    {
+        name: 'Pro',
+        desc: 'Pra agências e times de conteúdo em ritmo acelerado.',
+        monthly: 'R$ 99,90',
+        yearlyMonthly: 'R$ 83,25',
+        yearlyTotal: 'R$ 999/ano',
+        accounts: '30 contas sociais',
+        workspaces: '15 workspaces',
+        members: '15 membros',
+        credits: '5.000 créditos de IA/mês',
+        popular: false,
+    },
+    {
+        name: 'Max',
+        desc: 'Pra operações grandes com muitos perfis e marcas.',
+        monthly: 'R$ 199,90',
+        yearlyMonthly: 'R$ 165,75',
+        yearlyTotal: 'R$ 1.989/ano',
+        accounts: '100 contas sociais',
+        workspaces: '50 workspaces',
+        members: '20 membros',
+        credits: '15.000 créditos de IA/mês',
+        popular: false,
+    },
+];
+
+// FAQ
+const faqs = [
+    {
+        q: 'A PandaPost publica automaticamente no TikTok?',
+        a: 'Sim. Você conecta sua conta do TikTok via OAuth oficial e agenda vídeos ou posts com fotos. No horário escolhido, a PandaPost publica direto no seu perfil usando a Content Posting API oficial do TikTok, respeitando a visibilidade e as opções de cada post.',
+    },
+    {
+        q: 'Quais redes sociais a PandaPost suporta?',
+        a: 'Instagram, Facebook, LinkedIn, X, TikTok, YouTube, Threads, Pinterest, Bluesky e Mastodon. Você conecta cada conta em poucos cliques e gerencia todas no mesmo calendário e editor.',
+    },
+    {
+        q: 'Como funciona o agendamento e a publicação automática?',
+        a: 'Você cria o post uma vez, escolhe as redes, define a data e o horário no calendário visual e deixa a PandaPost publicar. Se algo falhar, você recebe uma notificação com o motivo e pode tentar de novo.',
+    },
+    {
+        q: 'Preciso instalar algum programa?',
+        a: 'Não. A PandaPost funciona direto no navegador, no computador. Não há extensão nem aplicativo obrigatório para agendar e publicar os seus posts.',
+    },
+    {
+        q: 'Como funciona o teste grátis e a cobrança?',
+        a: 'Você tem 7 dias grátis para testar todos os recursos. Depois, escolhe entre os planos Starter, Plus, Pro ou Max, com cobrança mensal ou anual pelo Stripe. Você pode mudar de plano ou cancelar quando quiser.',
+    },
+    {
+        q: 'Meus dados e minhas contas conectadas ficam seguros?',
+        a: 'Sim. A conexão com as redes sociais é feita por OAuth oficial, os tokens ficam armazenados de forma criptografada e nunca publicamos nada sem você agendar. Siga a LGPD e o GDPR e você pode desconectar qualquer conta quando quiser.',
+    },
+    {
+        q: 'Posso usar com equipe ou agência?',
+        a: 'Sim. A PandaPost oferece workspaces separados por cliente, convite de membros com permissões, comentários e fluxo de aprovação, além de histórico de posts publicados.',
+    },
+    {
+        q: 'Para que servem os créditos de IA?',
+        a: 'Os créditos de IA são usados para gerar legendas, melhorar textos e criar imagens direto no editor. Cada plano inclui uma franquia mensal de créditos.',
+    },
+];
 </script>
 
 <template>
@@ -216,7 +304,7 @@ const whyPoints = [
             >
                 <div class="flex lg:flex-1">
                     <a
-                        href="#"
+                        href="/"
                         class="inline-flex items-center text-xl font-black tracking-tighter"
                     >
                         <span class="mr-1 text-violet-600">◆</span> PandaPost
@@ -225,34 +313,20 @@ const whyPoints = [
 
                 <div class="hidden items-center justify-center gap-1 lg:flex">
                     <a
-                        href="#"
+                        href="#recursos"
                         class="rounded-md px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100"
-                        >Blog</a
+                        >Recursos</a
                     >
                     <a
-                        href="#"
+                        href="#precos"
                         class="rounded-md px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100"
                         >Preços</a
                     >
-                    <button
-                        class="group flex items-center gap-1 rounded-md px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100"
+                    <a
+                        href="#faq"
+                        class="rounded-md px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100"
+                        >FAQ</a
                     >
-                        Redes Sociais
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            class="h-3 w-3 transition duration-300 group-hover:rotate-180"
-                        >
-                            <path d="m6 9 6 6 6-6" />
-                        </svg>
-                    </button>
                 </div>
 
                 <div
@@ -347,19 +421,22 @@ const whyPoints = [
             >
                 <div class="flex flex-col gap-2">
                     <a
-                        href="#"
+                        href="#recursos"
+                        @click="isMenuOpen = false"
                         class="rounded-md px-4 py-2.5 text-base font-bold text-slate-800 transition-colors hover:bg-slate-100"
-                        >Blog</a
+                        >Recursos</a
                     >
                     <a
-                        href="#"
+                        href="#precos"
+                        @click="isMenuOpen = false"
                         class="rounded-md px-4 py-2.5 text-base font-bold text-slate-800 transition-colors hover:bg-slate-100"
                         >Preços</a
                     >
                     <a
-                        href="#"
+                        href="#faq"
+                        @click="isMenuOpen = false"
                         class="rounded-md px-4 py-2.5 text-base font-bold text-slate-800 transition-colors hover:bg-slate-100"
-                        >Redes Sociais</a
+                        >FAQ</a
                     >
                     <a
                         :href="login().url"
@@ -504,10 +581,10 @@ const whyPoints = [
                                     Comece grátis
                                 </a>
                                 <a
-                                    :href="register().url"
+                                    href="#precos"
                                     class="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-slate-900 bg-white px-6 py-3 text-base font-bold text-slate-900 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] transition-all hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] sm:w-auto"
                                 >
-                                    Testar demonstrativo
+                                    Ver planos e preços
                                 </a>
                             </div>
 
@@ -1716,7 +1793,8 @@ const whyPoints = [
 
             <!-- FEATURES GRID SECTION -->
             <section
-                class="relative border-t-2 border-slate-900 bg-white py-16 sm:py-24"
+                id="recursos"
+                class="relative scroll-mt-24 border-t-2 border-slate-900 bg-white py-16 sm:py-24"
             >
                 <div class="relative mx-auto max-w-7xl px-6">
                     <div
@@ -2478,6 +2556,165 @@ const whyPoints = [
                 </div>
             </section>
 
+            <!-- PRICING SECTION -->
+            <section
+                id="precos"
+                class="relative scroll-mt-24 border-t-2 border-slate-900 bg-amber-50/60 py-16 sm:py-24"
+            >
+                <div class="relative mx-auto max-w-7xl px-6">
+                    <div
+                        class="relative mx-auto mb-14 max-w-3xl space-y-4 text-center"
+                    >
+                        <span
+                            class="inline-block -rotate-1 rounded-md border-2 border-slate-900 bg-violet-200 px-3.5 py-1.5 text-xs font-black tracking-widest uppercase shadow-sm"
+                        >
+                            Preços
+                        </span>
+                        <h2
+                            class="text-3xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+                        >
+                            Escolha o plano ideal pra você
+                        </h2>
+                        <p
+                            class="mx-auto max-w-xl text-lg leading-relaxed text-slate-600"
+                        >
+                            Comece com 7 dias grátis. Depois escolha mensal ou
+                            anual — você pode mudar de plano ou cancelar quando
+                            quiser.
+                        </p>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4"
+                    >
+                        <div
+                            v-for="plan in plans"
+                            :key="plan.name"
+                            :class="[
+                                plan.popular ? 'bg-violet-100' : 'bg-white',
+                                'relative flex flex-col rounded-xl border-2 border-slate-900 p-6 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]',
+                            ]"
+                        >
+                            <span
+                                v-if="plan.popular"
+                                class="absolute -top-3 right-4 inline-block rotate-2 rounded-md border-2 border-slate-900 bg-amber-200 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-900 uppercase shadow-sm"
+                            >
+                                Mais popular
+                            </span>
+
+                            <h3
+                                class="text-xl font-extrabold tracking-tight text-slate-900"
+                            >
+                                {{ plan.name }}
+                            </h3>
+                            <p
+                                class="mt-1 min-h-[40px] text-sm leading-snug text-slate-600"
+                            >
+                                {{ plan.desc }}
+                            </p>
+
+                            <div
+                                class="mt-5 border-y-2 border-slate-900/10 py-4"
+                            >
+                                <p
+                                    class="text-3xl font-black tracking-tight text-slate-900"
+                                >
+                                    {{ plan.monthly
+                                    }}<span
+                                        class="ml-1 text-sm font-bold text-slate-500"
+                                        >/mês</span
+                                    >
+                                </p>
+                                <p
+                                    class="mt-1 text-xs font-semibold text-slate-500"
+                                >
+                                    ou {{ plan.yearlyMonthly }}/mês no anual
+                                    ({{ plan.yearlyTotal }})
+                                </p>
+                            </div>
+
+                            <ul
+                                class="mt-5 grow space-y-2 text-sm font-semibold text-slate-700"
+                            >
+                                <li>{{ plan.accounts }}</li>
+                                <li>{{ plan.workspaces }}</li>
+                                <li>{{ plan.members }}</li>
+                                <li>{{ plan.credits }}</li>
+                            </ul>
+
+                            <a
+                                :href="register().url"
+                                class="mt-6 inline-flex items-center justify-center rounded-full border-2 border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]"
+                            >
+                                Começar agora
+                            </a>
+                        </div>
+                    </div>
+                    <p
+                        class="mt-6 text-center text-xs font-semibold text-slate-500"
+                    >
+                        Todos os planos incluem calendário visual, publicação
+                        automática nas redes conectadas, legendas com IA e
+                        suporte por e-mail.
+                    </p>
+                </div>
+            </section>
+
+            <!-- FAQ SECTION -->
+            <section
+                id="faq"
+                class="relative scroll-mt-24 border-t-2 border-slate-900 bg-white py-16 sm:py-24"
+            >
+                <div class="relative mx-auto max-w-4xl px-6">
+                    <div
+                        class="relative mx-auto mb-12 max-w-3xl space-y-4 text-center"
+                    >
+                        <span
+                            class="inline-block rotate-1 rounded-md border-2 border-slate-900 bg-emerald-200 px-3.5 py-1.5 text-xs font-black tracking-widest uppercase shadow-sm"
+                        >
+                            Perguntas frequentes
+                        </span>
+                        <h2
+                            class="text-3xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+                        >
+                            Tirou suas dúvidas?
+                        </h2>
+                    </div>
+
+                    <div class="space-y-3">
+                        <details
+                            v-for="item in faqs"
+                            :key="item.q"
+                            class="group rounded-xl border-2 border-slate-900 bg-slate-50 px-5 py-4 shadow-sm open:bg-white"
+                        >
+                            <summary
+                                class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold text-slate-900 sm:text-lg"
+                            >
+                                <span>{{ item.q }}</span>
+                                <span
+                                    class="shrink-0 text-xl leading-none text-violet-600 transition-transform group-open:rotate-45"
+                                    >+</span
+                                >
+                            </summary>
+                            <p
+                                class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base"
+                            >
+                                {{ item.a }}
+                            </p>
+                        </details>
+                    </div>
+
+                    <p class="mt-8 text-center text-sm text-slate-600">
+                        Ficou alguma dúvida?
+                        <a
+                            href="mailto:contato@pandapost.com.br"
+                            class="font-bold text-violet-700 underline"
+                            >contato@pandapost.com.br</a
+                        >
+                    </p>
+                </div>
+            </section>
+
             <!-- ASK AI CALL TO ACTION -->
             <section class="space-y-6 bg-white p-4 sm:mb-12 sm:p-6">
                 <div
@@ -2512,16 +2749,28 @@ const whyPoints = [
                                     {
                                         name: 'ChatGPT',
                                         color: 'bg-emerald-100',
+                                        url: 'https://chatgpt.com/?q=What%20is%20PandaPost%3F',
                                     },
-                                    { name: 'Gemini', color: 'bg-blue-100' },
-                                    { name: 'Claude', color: 'bg-amber-100' },
+                                    {
+                                        name: 'Gemini',
+                                        color: 'bg-blue-100',
+                                        url: 'https://gemini.google.com/app',
+                                    },
+                                    {
+                                        name: 'Claude',
+                                        color: 'bg-amber-100',
+                                        url: 'https://claude.ai/new',
+                                    },
                                     {
                                         name: 'Perplexity',
                                         color: 'bg-stone-200',
+                                        url: 'https://www.perplexity.ai/search?q=What%20is%20PandaPost%3F',
                                     },
                                 ]"
                                 :key="i"
-                                href="#"
+                                :href="ai.url"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 class="group relative flex flex-col items-center gap-3 rounded-xl border-2 border-slate-900 bg-slate-50/50 px-4 py-5 text-center shadow-2xs transition-all hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-xs"
                             >
                                 <svg
@@ -2641,10 +2890,10 @@ const whyPoints = [
                                         Comece grátis
                                     </a>
                                     <a
-                                        :href="register().url"
+                                        href="#precos"
                                         class="inline-flex w-full items-center justify-center rounded-full border-2 border-slate-900 bg-white px-6 py-3 text-base font-bold text-slate-900 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:w-auto"
                                     >
-                                        Testar demonstrativo
+                                        Ver planos e preços
                                     </a>
                                 </div>
                             </div>
@@ -2664,7 +2913,7 @@ const whyPoints = [
                         class="col-span-12 space-y-5 text-center lg:col-span-4 lg:text-left"
                     >
                         <a
-                            href="#"
+                            href="/"
                             class="inline-flex items-center gap-2 text-xl font-black tracking-tighter text-white"
                         >
                             <span class="text-violet-400">◆</span> PandaPost
@@ -2675,89 +2924,47 @@ const whyPoints = [
                             Agendamento de redes sociais para criadores e times
                             modernos.
                         </p>
-
-                        <ul
-                            class="flex items-center justify-center gap-2.5 lg:justify-start"
+                        <p
+                            class="text-sm font-semibold text-slate-300 lg:text-left"
                         >
+                            <a
+                                href="mailto:contato@pandapost.com.br"
+                                class="underline decoration-slate-600 underline-offset-4 transition-colors hover:text-white"
+                                >contato@pandapost.com.br</a
+                            >
+                        </p>
+
+                    </div>
+
+                    <div
+                        class="col-span-6 space-y-4 md:col-span-3 lg:col-span-2"
+                    >
+                        <h3
+                            class="text-[11px] font-black tracking-widest text-slate-500 uppercase"
+                        >
+                            Produto
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-400">
                             <li>
                                 <a
-                                    href="#"
-                                    class="hover:bg-slate-755 inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-slate-700 bg-slate-800 transition-all hover:-translate-y-0.5"
+                                    href="#recursos"
+                                    class="transition-colors hover:text-white hover:underline"
+                                    >Recursos</a
                                 >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="24"
-                                        height="24"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        class="h-4.5 w-4.5"
-                                    >
-                                        <rect
-                                            x="2"
-                                            y="2"
-                                            width="20"
-                                            height="20"
-                                            rx="5"
-                                            ry="5"
-                                        ></rect>
-                                        <path
-                                            d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
-                                        ></path>
-                                        <line
-                                            x1="17.5"
-                                            y1="6.5"
-                                            x2="17.51"
-                                            y2="6.5"
-                                        ></line>
-                                    </svg>
-                                </a>
                             </li>
                             <li>
                                 <a
-                                    href="#"
-                                    class="hover:bg-slate-755 inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-slate-700 bg-slate-800 transition-all hover:-translate-y-0.5"
+                                    href="#precos"
+                                    class="transition-colors hover:text-white hover:underline"
+                                    >Preços</a
                                 >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="24"
-                                        height="24"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        class="h-4.5 w-4.5"
-                                    >
-                                        <path
-                                            d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
-                                        ></path>
-                                    </svg>
-                                </a>
                             </li>
                             <li>
                                 <a
-                                    href="#"
-                                    class="hover:bg-slate-755 inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-slate-700 bg-slate-800 transition-all hover:-translate-y-0.5"
+                                    href="#faq"
+                                    class="transition-colors hover:text-white hover:underline"
+                                    >FAQ</a
                                 >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="24"
-                                        height="24"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        class="h-4.5 w-4.5"
-                                    >
-                                        <path
-                                            d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"
-                                        ></path>
-                                        <polygon
-                                            points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"
-                                        ></polygon>
-                                    </svg>
-                                </a>
                             </li>
                         </ul>
                     </div>
@@ -2768,7 +2975,7 @@ const whyPoints = [
                         <h3
                             class="text-[11px] font-black tracking-widest text-slate-500 uppercase"
                         >
-                            Canais
+                            Redes suportadas
                         </h3>
                         <ul class="space-y-2.5 text-sm text-slate-400">
                             <li
@@ -2779,15 +2986,14 @@ const whyPoints = [
                                     'TikTok',
                                     'YouTube',
                                     'Threads',
-                                    'Todas as redes',
+                                    'Pinterest',
+                                    'X',
+                                    'Bluesky',
+                                    'Mastodon',
                                 ]"
                                 :key="l"
                             >
-                                <a
-                                    href="#"
-                                    class="transition-colors hover:text-white hover:underline"
-                                    >{{ l }}</a
-                                >
+                                <span>{{ l }}</span>
                             </li>
                         </ul>
                     </div>
@@ -2798,52 +3004,35 @@ const whyPoints = [
                         <h3
                             class="text-[11px] font-black tracking-widest text-slate-500 uppercase"
                         >
-                            Recursos
+                            Suporte
                         </h3>
                         <ul class="space-y-2.5 text-sm text-slate-400">
-                            <li
-                                v-for="l in [
-                                    'Blog',
-                                    'Glossário',
-                                    'FAQ',
-                                    'Tools',
-                                    'IA',
-                                    'Alternativas',
-                                    'Preços',
-                                    'Status',
-                                ]"
-                                :key="l"
-                            >
+                            <li>
                                 <a
-                                    href="#"
+                                    href="#faq"
                                     class="transition-colors hover:text-white hover:underline"
-                                    >{{ l }}</a
+                                    >Perguntas frequentes</a
                                 >
                             </li>
-                        </ul>
-                    </div>
-
-                    <div
-                        class="col-span-6 space-y-4 md:col-span-3 lg:col-span-2"
-                    >
-                        <h3
-                            class="text-[11px] font-black tracking-widest text-slate-500 uppercase"
-                        >
-                            Docs
-                        </h3>
-                        <ul class="space-y-2.5 text-sm text-slate-400">
-                            <li
-                                v-for="l in [
-                                    'API Reference',
-                                    'Build with AI',
-                                    'Knowledge Base',
-                                ]"
-                                :key="l"
-                            >
+                            <li>
                                 <a
-                                    href="#"
+                                    href="mailto:contato@pandapost.com.br"
                                     class="transition-colors hover:text-white hover:underline"
-                                    >{{ l }}</a
+                                    >Fale com a gente</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    :href="login().url"
+                                    class="transition-colors hover:text-white hover:underline"
+                                    >Entrar</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    :href="signupHref"
+                                    class="transition-colors hover:text-white hover:underline"
+                                    >Criar conta</a
                                 >
                             </li>
                         </ul>
@@ -2873,6 +3062,13 @@ const whyPoints = [
                                 >
                                     Política de Privacidade
                                 </Link>
+                            </li>
+                            <li>
+                                <a
+                                    href="mailto:contato@pandapost.com.br"
+                                    class="transition-colors hover:text-white hover:underline"
+                                    >Contato</a
+                                >
                             </li>
                         </ul>
                     </div>

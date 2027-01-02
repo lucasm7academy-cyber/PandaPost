@@ -27,7 +27,10 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { getPlatformLogo } from '@/composables/usePlatformLogo';
+import {
+    getPlatformLabel,
+    getPlatformLogo,
+} from '@/composables/usePlatformLogo';
 import dayjs from '@/dayjs';
 import {
     loading as loadingRoute,
@@ -443,21 +446,33 @@ const submit = async () => {
                     :dusk="`bulk-account-${account.id}`"
                     @click="toggleAccount(account.id)"
                 >
-                    <span
-                        class="inline-flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-foreground bg-card shadow-2xs"
-                    >
-                        <img
-                            v-if="account.avatar_url"
-                            :src="account.avatar_url"
-                            :alt="account.display_name"
-                            class="size-full object-cover"
-                        />
-                        <img
-                            v-else
-                            :src="getPlatformLogo(account.platform)"
-                            :alt="account.platform"
-                            class="size-5"
-                        />
+                    <span class="relative inline-flex shrink-0">
+                        <span
+                            class="inline-flex size-9 items-center justify-center overflow-hidden rounded-full border-2 border-foreground bg-card shadow-2xs"
+                        >
+                            <img
+                                v-if="account.avatar_url"
+                                :src="account.avatar_url"
+                                :alt="account.display_name"
+                                class="size-full object-cover"
+                            />
+                            <img
+                                v-else
+                                :src="getPlatformLogo(account.platform)"
+                                :alt="account.platform"
+                                class="size-5"
+                            />
+                        </span>
+                        <span
+                            class="absolute -right-1.5 -bottom-1.5 inline-flex size-5 items-center justify-center rounded-full border-2 border-foreground bg-card shadow-2xs"
+                            :title="getPlatformLabel(account.platform)"
+                        >
+                            <img
+                                :src="getPlatformLogo(account.platform)"
+                                :alt="getPlatformLabel(account.platform)"
+                                class="size-3.5 object-contain"
+                            />
+                        </span>
                     </span>
                     <div class="min-w-0 flex-1">
                         <p
@@ -466,10 +481,14 @@ const submit = async () => {
                             {{ account.display_name }}
                         </p>
                         <p
-                            v-if="account.username"
                             class="truncate text-xs font-medium text-foreground/60"
                         >
-                            @{{ account.username }}
+                            <span class="font-bold text-foreground/80">{{
+                                getPlatformLabel(account.platform)
+                            }}</span>
+                            <span v-if="account.username">
+                                · @{{ account.username }}</span
+                            >
                         </p>
                     </div>
                     <IconCheck

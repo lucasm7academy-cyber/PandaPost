@@ -48,6 +48,7 @@ class InstagramController extends SocialController
 
         $url = Socialite::driver($this->driver)
             ->scopes($this->scopes)
+            ->redirectUrl(route('app.social.instagram.callback'))
             ->redirect()
             ->getTargetUrl();
 
@@ -69,7 +70,9 @@ class InstagramController extends SocialController
         }
 
         try {
-            $socialUser = Socialite::driver($this->driver)->user();
+            $socialUser = Socialite::driver($this->driver)
+                ->redirectUrl(route('app.social.instagram.callback'))
+                ->user();
 
             // Instagram API with Instagram Login returns the user directly
             $avatarPath = $socialUser->getAvatar() ? uploadFromUrl($socialUser->getAvatar()) : null;

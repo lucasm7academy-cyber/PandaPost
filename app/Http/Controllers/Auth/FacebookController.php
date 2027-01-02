@@ -53,6 +53,7 @@ class FacebookController extends SocialController
         return Inertia::location(
             Socialite::driver($this->driver)
                 ->usingGraphVersion($this->graphVersion())
+                ->redirectUrl(route('app.social.facebook.callback'))
                 ->setScopes($this->scopes)
                 ->redirect()
                 ->getTargetUrl()
@@ -74,7 +75,10 @@ class FacebookController extends SocialController
         }
 
         try {
-            $socialUser = Socialite::driver($this->driver)->usingGraphVersion($this->graphVersion())->user();
+            $socialUser = Socialite::driver($this->driver)
+                ->usingGraphVersion($this->graphVersion())
+                ->redirectUrl(route('app.social.facebook.callback'))
+                ->user();
 
             // Trigger public_profile and pages_show_list API calls
             // These calls are needed for Meta app review permission verification

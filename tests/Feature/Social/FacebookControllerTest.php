@@ -22,6 +22,7 @@ beforeEach(function () {
 test('facebook connect redirects to oauth provider', function () {
     $driverMock = Mockery::mock();
     $driverMock->shouldReceive('usingGraphVersion')->andReturnSelf();
+    $driverMock->shouldReceive('redirectUrl')->once()->with(route('app.social.facebook.callback'))->andReturnSelf();
     $driverMock->shouldReceive('setScopes')->andReturnSelf();
     $driverMock->shouldReceive('redirect')->andReturn(Mockery::mock([
         'getTargetUrl' => 'https://www.facebook.com/v25.0/dialog/oauth?test=1',
@@ -51,7 +52,7 @@ test('facebook oauth callback creates account with single page', function () {
 
     Socialite::shouldReceive('driver')
         ->with('facebook')
-        ->andReturn(Mockery::mock()->shouldReceive('usingGraphVersion')->andReturnSelf()->shouldReceive('user')->andReturn($socialiteUser)->getMock());
+        ->andReturn(Mockery::mock()->shouldReceive('usingGraphVersion')->andReturnSelf()->shouldReceive('redirectUrl')->with(route('app.social.facebook.callback'))->andReturnSelf()->shouldReceive('user')->andReturn($socialiteUser)->getMock());
 
     Http::fake([
         'https://graph.facebook.com/*/me/accounts*' => Http::response([
@@ -94,7 +95,7 @@ test('facebook callback redirects to page selection when multiple pages', functi
 
     Socialite::shouldReceive('driver')
         ->with('facebook')
-        ->andReturn(Mockery::mock()->shouldReceive('usingGraphVersion')->andReturnSelf()->shouldReceive('user')->andReturn($socialiteUser)->getMock());
+        ->andReturn(Mockery::mock()->shouldReceive('usingGraphVersion')->andReturnSelf()->shouldReceive('redirectUrl')->with(route('app.social.facebook.callback'))->andReturnSelf()->shouldReceive('user')->andReturn($socialiteUser)->getMock());
 
     Http::fake([
         'https://graph.facebook.com/*/me/accounts*' => Http::response([
@@ -134,7 +135,7 @@ test('facebook callback fails when no pages found', function () {
 
     Socialite::shouldReceive('driver')
         ->with('facebook')
-        ->andReturn(Mockery::mock()->shouldReceive('usingGraphVersion')->andReturnSelf()->shouldReceive('user')->andReturn($socialiteUser)->getMock());
+        ->andReturn(Mockery::mock()->shouldReceive('usingGraphVersion')->andReturnSelf()->shouldReceive('redirectUrl')->with(route('app.social.facebook.callback'))->andReturnSelf()->shouldReceive('user')->andReturn($socialiteUser)->getMock());
 
     Http::fake([
         'https://graph.facebook.com/*/me/accounts*' => Http::response([
@@ -175,7 +176,7 @@ test('user can connect multiple facebook accounts', function () {
 
     Socialite::shouldReceive('driver')
         ->with('facebook')
-        ->andReturn(Mockery::mock()->shouldReceive('usingGraphVersion')->andReturnSelf()->shouldReceive('user')->andReturn($socialiteUser)->getMock());
+        ->andReturn(Mockery::mock()->shouldReceive('usingGraphVersion')->andReturnSelf()->shouldReceive('redirectUrl')->with(route('app.social.facebook.callback'))->andReturnSelf()->shouldReceive('user')->andReturn($socialiteUser)->getMock());
 
     Http::fake([
         'https://graph.facebook.com/*/me/accounts*' => Http::response([
@@ -204,6 +205,8 @@ test('facebook callback handles oauth errors gracefully', function () {
     ]);
 
     $mock = Mockery::mock();
+    $mock->shouldReceive('usingGraphVersion')->andReturnSelf();
+    $mock->shouldReceive('redirectUrl')->with(route('app.social.facebook.callback'))->andReturnSelf();
     $mock->shouldReceive('user')->andThrow(new Exception('OAuth error'));
 
     Socialite::shouldReceive('driver')

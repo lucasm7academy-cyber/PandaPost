@@ -21,6 +21,7 @@ beforeEach(function () {
 test('instagram connect redirects to oauth provider', function () {
     $driverMock = Mockery::mock();
     $driverMock->shouldReceive('scopes')->andReturnSelf();
+    $driverMock->shouldReceive('redirectUrl')->once()->with(route('app.social.instagram.callback'))->andReturnSelf();
     $driverMock->shouldReceive('redirect')->andReturn(Mockery::mock([
         'getTargetUrl' => 'https://www.instagram.com/oauth/authorize?test=1',
     ]));
@@ -57,7 +58,7 @@ test('instagram oauth callback creates account', function () {
         ->with('instagram')
         ->andReturn(Mockery::mock([
             'user' => $socialiteUser,
-        ]));
+        ])->shouldReceive('redirectUrl')->with(route('app.social.instagram.callback'))->andReturnSelf()->getMock());
 
     $response = $this->actingAs($this->user)->get(route('app.social.instagram.callback'));
 
@@ -108,7 +109,7 @@ test('user can connect multiple instagram accounts', function () {
         ->with('instagram')
         ->andReturn(Mockery::mock([
             'user' => $socialiteUser,
-        ]));
+        ])->shouldReceive('redirectUrl')->with(route('app.social.instagram.callback'))->andReturnSelf()->getMock());
 
     $response = $this->actingAs($this->user)->get(route('app.social.instagram.callback'));
 
@@ -124,6 +125,7 @@ test('instagram callback handles oauth errors gracefully', function () {
     ]);
 
     $mock = Mockery::mock();
+    $mock->shouldReceive('redirectUrl')->with(route('app.social.instagram.callback'))->andReturnSelf();
     $mock->shouldReceive('user')->andThrow(new Exception('OAuth error'));
 
     Socialite::shouldReceive('driver')
